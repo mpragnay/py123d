@@ -1,0 +1,34 @@
+carla_xodr_dataset:
+  _target_: py123d.conversion.datasets.carla.carla_xodr_converter.CarlaXODRConverter
+  _convert_: 'all'
+
+  # Provide root via CARLA_MAPS_ROOT env var or hardcode C:/CarlaMaps.
+  # Town08 / Town09 intentionally omitted per user request.
+  xodr_files:
+    - ${dataset_paths.carla_maps_root}/Town01.xodr
+    - ${dataset_paths.carla_maps_root}/Town02.xodr
+    - ${dataset_paths.carla_maps_root}/Town03.xodr
+    - ${dataset_paths.carla_maps_root}/Town04.xodr
+    - ${dataset_paths.carla_maps_root}/Town05.xodr
+    - ${dataset_paths.carla_maps_root}/Town06.xodr
+    - ${dataset_paths.carla_maps_root}/Town07.xodr
+    - ${dataset_paths.carla_maps_root}/Town10HD.xodr
+
+  dataset_converter_config:
+    _target_: py123d.conversion.dataset_converter_config.DatasetConverterConfig
+    _convert_: 'all'
+
+    force_log_conversion: ${force_log_conversion}
+    force_map_conversion: ${force_map_conversion}
+
+    include_map: true
+    remap_map_ids: true
+
+    include_ego: false
+    include_box_detections: false
+    include_pinhole_cameras: false
+    include_lidars: false
+    include_traffic_lights: false
+    include_scenario_tags: false
+    include_route: false
+    include_fisheye_mei_cameras: false
